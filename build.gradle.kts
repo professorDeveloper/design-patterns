@@ -2,6 +2,7 @@ plugins {
     kotlin("jvm") version "2.4.10"
     // Hibernate/JPA entity'lari uchun no-arg konstruktor va open klasslar
     kotlin("plugin.jpa") version "2.4.10"
+    kotlin("plugin.serialization") version "2.4.10"
 }
 
 group = "uz.azamov"
@@ -51,8 +52,12 @@ dependencies {
     // Log (Hibernate, Hikari, Exposed SLF4J ishlatadi)
     implementation("org.slf4j:slf4j-simple:2.0.20")
 
+    //Gson
+    implementation("com.google.code.gson:gson:2.13.1")
     testImplementation(kotlin("test"))
 
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.18.0")
 }
 
 kotlin {
