@@ -5,7 +5,7 @@ import behavoiral.iterator.music_player.model.Song
 
 class SongIterator(
     private val songs: List<Song>
-) : Iterator {
+) : Iterator<Song> {
     private var position = 0
 
     override fun hasNext(): Boolean {
