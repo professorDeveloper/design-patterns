@@ -1,6 +1,5 @@
 package behavoiral.iterator.music_player.iterator
 
-import behavoiral.iterator.music_player.Collection
 import behavoiral.iterator.music_player.model.Song
 
 class SongIterator(
