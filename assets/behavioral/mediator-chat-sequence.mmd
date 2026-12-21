@@ -1,0 +1,32 @@
+sequenceDiagram
+    participant M as main()
+    participant S1 as Student Khusan
+    participant UC as UniversityChat
+    participant R as ChatRepositoryImp
+    participant F as SharedFlow
+    participant S2 as Student Azamov
+
+    M->>UC: createGroup("group1", "Kotlin Learn")
+    UC->>R: createGroup(GroupDto), chats.json
+    M->>UC: addStudentToGroup("group1", student1 / student2)
+    UC->>R: saveUser() users.json, addUserToGroup() chats.json
+    M->>S1: receiveMessage() = job1
+    S1-)F: scope.launch { collect {...} }
+    M->>S2: receiveMessage() = job2
+    S2-)F: scope.launch { collect {...} }
+    Note over M: delay(2500 ms)
+
+    M->>S1: sendMessage("group1", "Salom Khusan, darsga tayyormisan?")
+    S1->>UC: sendMessage(groupId, text, this)
+    UC->>R: isMember("group1", "s1")? getGroup()
+    R-->>UC: true
+    UC->>R: saveMessage(msg), chats.json
+    UC->>F: tryEmit(msg)
+    F--)S1: msg (senderId == s1, chiqarmaydi)
+    F--)S2: msg
+    S2->>S2: isMember && senderId != s2
+    S2->>S2: println("[group1] Khusan: ...")
+
+    Note over M,S2: student2 ham xuddi shunday yozadi, uni student1 eshitadi
+    M->>S1: job1.cancel()
+    M->>S2: job2.cancel()

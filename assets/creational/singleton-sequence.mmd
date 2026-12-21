@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant A as Thread A
+    participant C as ProgrammingLogg.Companion
+    participant B as Thread B
+
+    A->>C: getInstance()
+    Note over C: instance == null<br/>A lock'ni oladi
+    B->>C: getInstance()
+    Note over C,B: B uchun ham instance == null<br/>B lock'ni kutadi
+    C->>C: ProgrammingLogg() yaratiladi, instance = it
+    C-->>A: instance (yagona obyekt)
+    Note over C: A lock'ni bo'shatdi<br/>endi B kiradi
+    C->>C: 2-tekshiruv: instance != null, yangisi yaratilmaydi
+    C-->>B: o'sha instance
+    A->>C: getInstance() (keyingi chaqiruvlar)
+    Note over A,C: 1-tekshiruvdayoq instance != null<br/>lock umuman olinmaydi
+    C-->>A: o'sha instance

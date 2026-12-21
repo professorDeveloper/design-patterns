@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant M as Main
+    participant D as Director
+    participant S as SimpleWebsiteBuilder
+    participant W as Website
+
+    M->>D: setWebsite(SimpleWebsiteBuilder())
+    M->>D: buildWebsite()
+    D->>S: createWebsite()
+    S->>W: Website()
+    S-->>D: this
+    D->>S: buildName()
+    S->>W: setName("Simple Website Builder")
+    S-->>D: this
+    D->>S: buildPrice()
+    S->>W: setPrice(500)
+    S-->>D: this
+    D->>S: buildCms()
+    S->>W: setCms(Cms.TILDA)
+    S-->>D: this
+    D->>S: .website
+    S-->>D: Website
+    D-->>M: Website{name='Simple Website Builder', cms=TILDA, price=500}
+    Note over M,W: setWebsite(EnterpriseWebsiteBuilder()) dan keyin aynan shu qadamlar takrorlanadi,<br/>faqat qiymatlar boshqa: Enterprise Website, 1000, WORDPRESS

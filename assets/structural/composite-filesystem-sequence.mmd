@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant M as Main
+    participant D as Desktop (Folder)
+    participant R as myresume.pdf (File)
+    participant P as picture.png (File)
+    participant MP as My Projects (Folder)
+    participant K as MyProject.kt (File)
+
+    M->>D: getSize()
+    D->>R: getSize()
+    R-->>D: 5
+    D->>P: getSize()
+    P-->>D: 4
+    D->>MP: getSize()
+    MP->>K: getSize()
+    K-->>MP: 10
+    MP-->>D: 10
+    D-->>M: 5 + 4 + 10 = 19

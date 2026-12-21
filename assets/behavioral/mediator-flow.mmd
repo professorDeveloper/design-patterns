@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph A["Mediator'siz: har kim har kimni biladi"]
+        direction LR
+        a1((S1)) --- a2((S2))
+        a1 --- a3((S3))
+        a1 --- a4((S4))
+        a2 --- a3
+        a2 --- a4
+        a3 --- a4
+    end
+    subgraph B["Mediator bilan: hamma faqat vositachini biladi"]
+        direction LR
+        b1((S1)) --- M{{"UniversityChat"}}
+        b2((S2)) --- M
+        M --- b3((S3))
+        M --- b4((S4))
+    end
+    A ~~~ B
+
+    style A fill:#FEF2F2,stroke:#FCA5A5,color:#7F1D1D
+    style B fill:#F0FDF4,stroke:#86EFAC,color:#14532D
+    style M fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16

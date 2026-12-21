@@ -1,0 +1,13 @@
+stateDiagram-v2
+    direction LR
+
+    [*] --> Created : Order()
+    Created --> Paid : next()
+    Paid --> Shipped : next()
+    Shipped --> Delivered : next()
+    Delivered --> Delivered : next() = this
+
+    note right of Delivered
+        "Order is already delivered"
+        holat o'zgarmaydi
+    end note

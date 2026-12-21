@@ -1,0 +1,17 @@
+flowchart TB
+    desktop["<b>Folder</b> «Desktop»<br/>getSize() = 5 + 4 + 10 = <b>19</b>"]
+    resume["<b>File</b> «myresume.pdf»<br/>size = 5"]
+    picture["<b>File</b> «picture.png»<br/>size = 4"]
+    projects["<b>Folder</b> «My Projects»<br/>getSize() = <b>10</b>"]
+    kt["<b>File</b> «MyProject.kt»<br/>size = 10"]
+
+    desktop --> resume
+    desktop --> picture
+    desktop --> projects
+    projects --> kt
+
+    style desktop fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style projects fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style resume fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style picture fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style kt fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

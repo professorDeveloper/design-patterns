@@ -1,0 +1,41 @@
+classDiagram
+    direction LR
+
+    class JobSearch["JobSearch.kt"] {
+        <<client>>
+        +main()
+    }
+    class Observed {
+        <<interface>>
+        +addObserver(observer: Observer)
+        +removeObserver(observer: Observer)
+        +notifyObservers()
+    }
+    class PythonDevJobSite {
+        -vacancies: ArrayList~String~
+        -subscribers: ArrayList~Observer~
+        +addVacancy(vacancy: String)
+        +removeVacancy(vacancy: String)
+        +addObserver(observer: Observer)
+        +removeObserver(observer: Observer)
+        +notifyObservers()
+    }
+    class Observer {
+        <<interface>>
+        +handleEvent(vacancies: List~String~)
+    }
+    class Subscriber {
+        -name: String
+        +handleEvent(vacancies: List~String~)
+    }
+
+    JobSearch ..> PythonDevJobSite : addVacancy() / addObserver()
+    Observed <|.. PythonDevJobSite
+    PythonDevJobSite o--> Observer : subscribers
+    Observer <|.. Subscriber
+
+    style JobSearch fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style PythonDevJobSite fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Observed fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Observer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Subscriber fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph R1["bestTrio: IT AND salary >= 100000 AND Remote"]
+        direction TB
+        A1["AndExpression"] --> A2["AndExpression"]
+        A1 --> L1["LocationExpression('Remote')"]
+        A2 --> C1["CategoryExpression('IT')"]
+        A2 --> S1["MinSalaryExpression(100000)"]
+    end
+    subgraph R2["remoteCreative: (Design OR Analytics) AND Remote"]
+        direction TB
+        B1["AndExpression"] --> O1["OrExpression"]
+        B1 --> L2["LocationExpression('Remote')"]
+        O1 --> C2["CategoryExpression('Design')"]
+        O1 --> C3["CategoryExpression('Analytics')"]
+    end
+    R1 ~~~ R2
+
+    style R1 fill:#FAFAFA,stroke:#CBD5E1,color:#0F172A
+    style R2 fill:#FAFAFA,stroke:#CBD5E1,color:#0F172A
+    style A1 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style A2 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style B1 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style O1 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style L1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style L2 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style C1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style C2 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style C3 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style S1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

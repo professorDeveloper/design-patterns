@@ -1,0 +1,55 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class World {
+        -blocks: ArrayList~Block~
+        +addBlock(x: Int, y: Int, z: Int, category: BlockCategory)
+        +getBlocks() List~Block~
+        +render()
+    }
+    class BlockFactory {
+        <<object · flyweight factory>>
+        -blockTypesCache: MutableMap
+        +uniqueTypeCount: Int
+        +createBlockType(category: BlockCategory) BlockType
+    }
+    class Block {
+        <<data · context>>
+        +type: BlockType
+        +x: Int
+        +y: Int
+        +z: Int
+    }
+    class BlockType {
+        <<data · flyweight>>
+        +name: String
+        +texture: String
+        +color: String
+    }
+    class BlockCategory {
+        <<enum>>
+        GRASS
+        STONE
+        DIRT
+        WATER
+        +texture: String
+        +color: String
+    }
+
+    Main ..> World : addBlock(), render()
+    World *--> "0..*" Block : blocks
+    World ..> BlockFactory : createBlockType()
+    BlockFactory o--> "0..4" BlockType : kesh (BlockCategory → BlockType)
+    Block --> "1" BlockType : type (umumiy)
+    BlockFactory ..> BlockCategory
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style BlockFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style World fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style BlockType fill:#F1F5F9,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Block fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style BlockCategory fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

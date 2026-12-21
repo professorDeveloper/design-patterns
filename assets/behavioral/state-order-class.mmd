@@ -1,0 +1,48 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Order {
+        <<context>>
+        -state: OrderState
+        +printStatus()
+        +nextState()
+    }
+    class OrderState {
+        <<interface>>
+        +printStatus()
+        +next() OrderState
+    }
+    class Created {
+        +next() OrderState
+    }
+    class Paid {
+        +next() OrderState
+    }
+    class Shipped {
+        +next() OrderState
+    }
+    class Delivered {
+        +next() OrderState
+    }
+
+    Main ..> Order : nextState() / printStatus()
+    Order o--> OrderState : state
+    OrderState <|.. Created
+    OrderState <|.. Paid
+    OrderState <|.. Shipped
+    OrderState <|.. Delivered
+    Created ..> Paid : next()
+    Paid ..> Shipped : next()
+    Shipped ..> Delivered : next()
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Order fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style OrderState fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Created fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Paid fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Shipped fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Delivered fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

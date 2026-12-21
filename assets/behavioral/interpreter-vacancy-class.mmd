@@ -1,0 +1,69 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+        -printVacancies(title: String, rule: Expression)
+    }
+    class Expression {
+        <<interface>>
+        +interpret(vacancy: Vacancy) Boolean
+    }
+    class CategoryExpression {
+        <<terminal>>
+        -category: String
+    }
+    class LocationExpression {
+        <<terminal>>
+        -location: String
+    }
+    class MinSalaryExpression {
+        <<terminal>>
+        -minSalary: Int
+    }
+    class AndExpression {
+        <<non-terminal>>
+        -left: Expression
+        -right: Expression
+    }
+    class OrExpression {
+        <<non-terminal>>
+        -left: Expression
+        -right: Expression
+    }
+    class Vacancy {
+        <<data>>
+        +id: Int
+        +title: String
+        +salary: Double
+        +location: String
+        +company: String
+        +category: String
+    }
+    class LocalDatabase {
+        <<object>>
+        +vacancies: List~Vacancy~
+    }
+
+    Expression <|.. CategoryExpression
+    Expression <|.. LocationExpression
+    Expression <|.. MinSalaryExpression
+    Expression <|.. AndExpression
+    Expression <|.. OrExpression
+    AndExpression o--> Expression : left, right
+    OrExpression o--> Expression : left, right
+    Main ..> Expression : daraxtni yig'adi
+    Main ..> LocalDatabase : vacancies.filter
+    LocalDatabase *-- Vacancy
+    Expression ..> Vacancy : interpret()
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Expression fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style CategoryExpression fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style LocationExpression fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style MinSalaryExpression fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style AndExpression fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style OrExpression fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Vacancy fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style LocalDatabase fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

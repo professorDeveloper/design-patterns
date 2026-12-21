@@ -1,0 +1,46 @@
+classDiagram
+    direction LR
+
+    class PlaylistRunner {
+        <<client>>
+        +main()
+    }
+    class Collection~T~ {
+        <<interface>>
+        +getIterator() Iterator~T~
+    }
+    class Iterator~T~ {
+        <<interface>>
+        +hasNext() Boolean
+        +next() T
+    }
+    class Playlist {
+        -songs: List~Song~
+        +getIterator() Iterator~Song~
+    }
+    class SongIterator {
+        -songs: List~Song~
+        -position: Int
+        +hasNext() Boolean
+        +next() Song
+    }
+    class Song {
+        <<data>>
+        +title: String
+        +artist: String
+        +duration: Int
+    }
+
+    PlaylistRunner ..> Playlist : getIterator()
+    PlaylistRunner ..> Iterator : hasNext() / next()
+    Collection <|.. Playlist : T = Song
+    Iterator <|.. SongIterator : T = Song
+    Playlist ..> SongIterator : yaratadi
+    SongIterator --> Song : songs[position]
+
+    style PlaylistRunner fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Collection fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Iterator fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Playlist fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style SongIterator fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Song fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

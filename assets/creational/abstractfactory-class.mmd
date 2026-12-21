@@ -1,0 +1,73 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class CheckoutService {
+        <<client>>
+        -refundProcessor: RefundProcessor
+        -paymentProcessor: PaymentProcessor
+        +CheckoutService(factory: PaymentFactory)
+        +pay(decimal: BigDecimal)
+        +refund(decimal: BigDecimal)
+    }
+    class PaymentFactory {
+        <<interface>>
+        +createPaymentProcessor() PaymentProcessor
+        +createRefundProcessor() RefundProcessor
+    }
+    class ClickFactory {
+        +createPaymentProcessor()
+        +createRefundProcessor()
+    }
+    class PaymeFactory {
+        +createPaymentProcessor()
+        +createRefundProcessor()
+    }
+    class PaymentProcessor {
+        <<interface>>
+        +pay(decimal)
+    }
+    class RefundProcessor {
+        <<interface>>
+        +refund(decimal)
+    }
+    class ClickPaymentProcessor {
+        +pay(decimal)
+    }
+    class ClickRefundProcessor {
+        +refund(decimal)
+    }
+    class PaymePaymentProcessor {
+        +pay(decimal)
+    }
+    class PaymeRefundProcessor {
+        +refund(decimal)
+    }
+
+    Main ..> CheckoutService : factory beradi
+    CheckoutService ..> PaymentFactory : create...()
+    PaymentFactory <|.. ClickFactory
+    PaymentFactory <|.. PaymeFactory
+    ClickFactory ..> ClickPaymentProcessor : yaratadi
+    ClickFactory ..> ClickRefundProcessor : yaratadi
+    PaymeFactory ..> PaymePaymentProcessor : yaratadi
+    PaymeFactory ..> PaymeRefundProcessor : yaratadi
+    ClickPaymentProcessor ..|> PaymentProcessor
+    PaymePaymentProcessor ..|> PaymentProcessor
+    ClickRefundProcessor ..|> RefundProcessor
+    PaymeRefundProcessor ..|> RefundProcessor
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style CheckoutService fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style PaymentFactory fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ClickFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style PaymeFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style PaymentProcessor fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style RefundProcessor fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ClickPaymentProcessor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ClickRefundProcessor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style PaymePaymentProcessor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style PaymeRefundProcessor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

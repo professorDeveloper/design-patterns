@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant R as PlaylistRunner
+    participant P as Playlist
+    participant I as SongIterator
+
+    R->>P: getIterator()
+    P->>I: SongIterator(songs), position = 0
+    P-->>R: iterator
+    loop while (iterator.hasNext())
+        R->>I: hasNext()
+        I-->>R: true (position < songs.size)
+        R->>I: next()
+        I-->>R: songs[position++]
+        R->>R: println("Playing: ...")
+    end
+    R->>I: hasNext()
+    I-->>R: false (position == 5)
+    R->>R: println("Has next song: false")

@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as Main
+    participant A as AuthHandler
+    participant L as LoggingHandler
+
+    M->>A: handle("TOKEN: Buyurtma #35;1")
+    alt so'rovda "TOKEN" bor
+        A->>A: println("Auth o'tdi")
+        A->>L: super.handle(request) = next.handle(request)
+        L->>L: println("Log yozildi: ...")
+        L->>L: super.handle(request), next == null
+        Note over L: zanjir oxiri
+    else "TOKEN" yo'q
+        A->>A: println("To'xtatildi: Token yo'q!")
+        A-->>M: return (LoggingHandler chaqirilmaydi)
+    end

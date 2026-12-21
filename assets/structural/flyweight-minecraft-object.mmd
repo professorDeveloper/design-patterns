@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph blocks["5 ta Block · extrinsic: x, y, z"]
+        direction TB
+        b1["Block #1<br/>(0, 0, 0)"]
+        b2["Block #2<br/>(1, 0, 0)"]
+        b3["Block #3<br/>(2, 0, 0)"]
+        b4["Block #4<br/>(3, 0, 0)"]
+        b5["Block #5<br/>(4, 0, 0)"]
+    end
+
+    subgraph cache["BlockFactory keshi · 3 ta BlockType"]
+        direction TB
+        grass["<b>BlockType GRASS</b><br/>grass_texture.png · green"]
+        stone["<b>BlockType STONE</b><br/>stone_texture.png · gray"]
+        dirt["<b>BlockType DIRT</b><br/>dirt_texture.png · brown"]
+    end
+
+    b1 --> grass
+    b2 --> grass
+    b4 --> grass
+    b3 --> stone
+    b5 --> dirt
+
+    style b1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style b2 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style b3 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style b4 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style b5 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style grass fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style stone fill:#E2E8F0,stroke:#475569,stroke-width:2px,color:#0F172A
+    style dirt fill:#F5E6D3,stroke:#92400E,stroke-width:2px,color:#431407
+    style blocks fill:#F8FAFC,stroke:#CBD5E1
+    style cache fill:#F8FAFC,stroke:#CBD5E1

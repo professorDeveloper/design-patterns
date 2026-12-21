@@ -1,0 +1,38 @@
+classDiagram
+    direction TB
+
+    class Order {
+        <<interface>>
+        +getDescription() String
+        +getPrice() Double
+    }
+    class BasicOrder {
+        +getDescription() String
+        +getPrice() Double
+    }
+    class OrderDecorator {
+        <<abstract>>
+        -order: Order
+        +getDescription() String
+        +getPrice() Double
+    }
+    class GiftWrapDecorator {
+        +getDescription() String
+        +getPrice() Double
+    }
+    class ExpressDeliveryDecorator {
+        +getDescription() String
+        +getPrice() Double
+    }
+
+    Order <|.. BasicOrder
+    Order <|.. OrderDecorator
+    OrderDecorator o--> Order : o'rab oladi
+    OrderDecorator <|-- GiftWrapDecorator
+    OrderDecorator <|-- ExpressDeliveryDecorator
+
+    style Order fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style OrderDecorator fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style BasicOrder fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style GiftWrapDecorator fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ExpressDeliveryDecorator fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

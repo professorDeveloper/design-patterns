@@ -1,0 +1,54 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class TaxiOrder {
+        <<context>>
+        -ride: Ride
+        -fareStrategy: FareStrategy
+        +changeTariff(strategy: FareStrategy)
+        +price() Long
+    }
+    class Ride {
+        <<data>>
+        +from: String
+        +to: String
+        +distanceKm: Double
+        +durationMin: Int
+    }
+    class FareStrategy {
+        <<fun interface>>
+        +calculate(ride: Ride) Long
+    }
+    class EconomyFare {
+        +calculate(ride: Ride) Long
+    }
+    class ComfortFare {
+        +calculate(ride: Ride) Long
+    }
+    class BusinessFare {
+        +calculate(ride: Ride) Long
+    }
+    class NightLambda["FareStrategy { lambda }"] {
+        +calculate(ride: Ride) Long
+    }
+
+    Main ..> TaxiOrder : changeTariff() / price()
+    Main ..> Ride : yaratadi
+    TaxiOrder o--> FareStrategy : fareStrategy
+    FareStrategy <|.. EconomyFare
+    FareStrategy <|.. ComfortFare
+    FareStrategy <|.. BusinessFare
+    FareStrategy <|.. NightLambda
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style TaxiOrder fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style FareStrategy fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style EconomyFare fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ComfortFare fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style BusinessFare fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style NightLambda fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Ride fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

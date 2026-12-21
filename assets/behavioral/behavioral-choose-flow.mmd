@@ -1,0 +1,34 @@
+flowchart LR
+    Q{{"Obyektlar qanday<br/>muloqot qiladi?"}}
+    Q --> A["So'rovni kim hal qilishi noma'lum,<br/><b>zanjir</b> bo'ylab uzatiladi"] --> P1(["Chain of Responsibility"])
+    Q --> B["Amalni <b>obyektga</b> aylantirish<br/>(tugma, pult, navbat, undo)"] --> P2(["Command"])
+    Q --> C["Qoidalar / ifodalar <b>tilini</b> hisoblash<br/>(IT AND Remote AND salary)"] --> P3(["Interpreter"])
+    Q --> D["To'plamni ichini ochmasdan<br/><b>aylanib chiqish</b>"] --> P4(["Iterator"])
+    Q --> E["Ko'p obyekt bir-biri bilan <b>chalkash</b><br/>gaplashadi → markaziy vositachi"] --> P5(["Mediator"])
+    Q --> F["Holatni <b>saqlab</b>, keyin qaytarish<br/>(undo / redo)"] --> P6(["Memento"])
+    Q --> G["Bitta o'zgarish haqida <b>ko'pchilikka</b><br/>xabar berish"] --> P7(["Observer"])
+    Q --> H["Xulq-atvor <b>holatga</b> qarab o'zgaradi<br/>(Created → Paid → Shipped)"] --> P8(["State"])
+    Q --> I["Algoritmni runtime'da <b>almashtirish</b><br/>(taksi tariflari)"] --> P9(["Strategy"])
+    Q --> J["Klasslarga tegmasdan <b>yangi amal</b><br/>qo'shish (QQS, yetkazish, chek)"] --> P10(["Visitor"])
+
+    style Q fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style A fill:#FFFFFF,stroke:#94A3B8
+    style B fill:#FFFFFF,stroke:#94A3B8
+    style C fill:#FFFFFF,stroke:#94A3B8
+    style D fill:#FFFFFF,stroke:#94A3B8
+    style E fill:#FFFFFF,stroke:#94A3B8
+    style F fill:#FFFFFF,stroke:#94A3B8
+    style G fill:#FFFFFF,stroke:#94A3B8
+    style H fill:#FFFFFF,stroke:#94A3B8
+    style I fill:#FFFFFF,stroke:#94A3B8
+    style J fill:#FFFFFF,stroke:#94A3B8
+    style P1 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P2 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P3 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P4 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P5 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P6 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P7 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P8 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P9 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P10 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B

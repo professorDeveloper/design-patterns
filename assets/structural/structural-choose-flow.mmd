@@ -1,0 +1,22 @@
+flowchart LR
+    Q{{"Obyektlarni qanday<br/>birlashtirish kerak?"}}
+    Q --> A["Mos kelmaydigan interfeysni <b>moslash</b><br/>(Stripe API → PaymentProcessor)"] --> P1(["Adapter"])
+    Q --> B["Ikki ierarxiyani <b>mustaqil</b> rivojlantirish<br/>(o'yin × dasturchi, pult × qurilma)"] --> P2(["Bridge"])
+    Q --> C["<b>Daraxt</b>: qism va butun bir xil ishlaydi<br/>(fayl / papka)"] --> P3(["Composite"])
+    Q --> D["Obyektga runtime'da <b>xizmat qo'shish</b><br/>(sovg'a qadoqlash, tezkor yetkazish)"] --> P4(["Decorator"])
+    Q --> E["Murakkab tizimga <b>bitta oddiy eshik</b><br/>(mehmonxona + reys + to'lov)"] --> P5(["Facade"])
+    Q --> F["Minglab o'xshash obyekt <b>xotirani</b> to'ldiradi<br/>(Minecraft bloklari)"] --> P6(["Flyweight"])
+
+    style Q fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style A fill:#FFFFFF,stroke:#94A3B8
+    style B fill:#FFFFFF,stroke:#94A3B8
+    style C fill:#FFFFFF,stroke:#94A3B8
+    style D fill:#FFFFFF,stroke:#94A3B8
+    style E fill:#FFFFFF,stroke:#94A3B8
+    style F fill:#FFFFFF,stroke:#94A3B8
+    style P1 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style P2 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style P3 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style P4 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style P5 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style P6 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16

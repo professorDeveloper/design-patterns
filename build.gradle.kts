@@ -71,3 +71,11 @@ kotlin {
 tasks.test {
     useJUnitPlatform()
 }
+
+tasks.register<JavaExec>("runPattern") {
+    group = "application"
+    description = "Pattern demosini ishga tushiradi: ./gradlew runPattern -PmainClass=behavioral.strategy.taxi.MainKt"
+    classpath = sourceSets.main.get().runtimeClasspath
+    mainClass.set(providers.gradleProperty("mainClass").orElse("behavioral.strategy.taxi.MainKt"))
+    standardInput = System.`in`
+}

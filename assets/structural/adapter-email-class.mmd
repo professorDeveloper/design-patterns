@@ -1,0 +1,48 @@
+classDiagram
+    direction LR
+
+    class NotificationManager {
+        <<client>>
+        -notificationService: NotificationService
+        +sendNotification(recipient, message)
+    }
+    class NotificationService {
+        <<interface>>
+        +send(recipient: String, message: String)
+    }
+    class EmailAdapter {
+        <<adapter>>
+        -emailClient: EmailClient
+        +send(recipient, message)
+    }
+    class TelegramAdapter {
+        <<adapter>>
+        +telegramClient: TelegramClient
+        +send(recipient, message)
+    }
+    class SmsNotificationService {
+        +send(recipient, message)
+    }
+    class EmailClient {
+        <<adaptee>>
+        +sendEmail(emailAddress, subject, body)
+    }
+    class TelegramClient {
+        <<adaptee>>
+        +sendTelegramMessage(chatId, text)
+    }
+
+    NotificationManager o--> NotificationService
+    NotificationService <|.. EmailAdapter
+    NotificationService <|.. TelegramAdapter
+    NotificationService <|.. SmsNotificationService
+    EmailAdapter o--> EmailClient : sendEmail()
+    TelegramAdapter o--> TelegramClient : sendTelegramMessage()
+
+    style NotificationManager fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style NotificationService fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style EmailAdapter fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style TelegramAdapter fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style SmsNotificationService fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style EmailClient fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style TelegramClient fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

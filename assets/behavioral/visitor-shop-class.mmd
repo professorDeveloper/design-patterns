@@ -1,0 +1,82 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Cart {
+        <<object structure>>
+        -items: MutableList~Item~
+        +subtotal: Long
+        +add(item: Item)
+        +accept(visitor: ItemVisitor~R~) List~R~
+    }
+    class Item {
+        <<sealed interface>>
+        +name: String
+        +price: Long
+        +accept(visitor: ItemVisitor~R~) R
+    }
+    class Book {
+        <<data>>
+        +author: String
+        +accept(visitor) R
+    }
+    class Electronics {
+        <<data>>
+        +weightKg: Double
+        +warrantyMonths: Int
+        +accept(visitor) R
+    }
+    class Food {
+        <<data>>
+        +expiresInDays: Int
+        +isPerishable: Boolean
+        +accept(visitor) R
+    }
+    class ItemVisitor~R~ {
+        <<interface>>
+        +visitBook(book: Book) R
+        +visitElectronics(electronics: Electronics) R
+        +visitFood(food: Food) R
+    }
+    class TaxVisitor {
+        <<ItemVisitor‹Long›>>
+        +visitBook(book) Long
+        +visitElectronics(electronics) Long
+        +visitFood(food) Long
+    }
+    class ShippingVisitor {
+        <<ItemVisitor‹Long›>>
+        +visitBook(book) Long
+        +visitElectronics(electronics) Long
+        +visitFood(food) Long
+    }
+    class ReceiptVisitor {
+        <<ItemVisitor‹String›>>
+        +visitBook(book) String
+        +visitElectronics(electronics) String
+        +visitFood(food) String
+    }
+
+    Main ..> Cart : cart.accept(visitor)
+    Main ..> ItemVisitor : TaxVisitor() ...
+    Cart o-- Item : items
+    Item <|.. Book
+    Item <|.. Electronics
+    Item <|.. Food
+    ItemVisitor <|.. TaxVisitor
+    ItemVisitor <|.. ShippingVisitor
+    ItemVisitor <|.. ReceiptVisitor
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Cart fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Item fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ItemVisitor fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Book fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style Electronics fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style Food fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style TaxVisitor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ShippingVisitor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ReceiptVisitor fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

@@ -1,0 +1,41 @@
+classDiagram
+    direction LR
+
+    class ProjectKt["main() · Project.kt"] {
+        <<client>>
+    }
+    class Team {
+        -developers: MutableList~Developer~
+        +addDeveloper(developer: Developer)
+        +removeDeveloper(developer: Developer)
+        +createProject()
+    }
+    class Developer {
+        <<interface>>
+        +role: String
+        +develop()
+        +test()
+    }
+    class BackendDeveloper {
+        +role = "BACKEND"
+        +develop()
+        +test()
+    }
+    class FrontendDeveloper {
+        +role = "FRONTEND"
+        +develop()
+        +test()
+    }
+
+    ProjectKt ..> Team : createProject()
+    Team o--> "0..*" Developer : developers
+    Developer <|.. BackendDeveloper
+    Developer <|.. FrontendDeveloper
+
+    note for Team "Team Developer'ni implement QILMAYDI<br/>shuning uchun Team ichiga Team qo'yib bo'lmaydi"
+
+    style ProjectKt fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Team fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Developer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style BackendDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style FrontendDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

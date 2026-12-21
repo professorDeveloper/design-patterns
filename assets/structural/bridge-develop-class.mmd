@@ -1,0 +1,36 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Program {
+        <<abstraction>>
+        -developer: Developer
+        +develop()
+    }
+    class Developer {
+        <<interface · implementor>>
+        +runTests()
+        +writeCode()
+    }
+    class JavaDeveloper {
+        +runTests()
+        +writeCode()
+    }
+    class KotlinDeveloper {
+        +runTests()
+        +writeCode()
+    }
+
+    Main ..> Program : Program(developer)
+    Program o--> Developer : ko'prik
+    Developer <|.. JavaDeveloper
+    Developer <|.. KotlinDeveloper
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Program fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Developer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style JavaDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style KotlinDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

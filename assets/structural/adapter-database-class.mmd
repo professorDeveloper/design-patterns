@@ -1,0 +1,38 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Database {
+        <<interface>>
+        +insert(obj: Any) Boolean
+        +update(obj: Any) Boolean
+        +delete(obj: Any) Boolean
+        +get(obj: Any) Any?
+    }
+    class JavaApplication {
+        <<open · adaptee>>
+        -storage: MutableList~Any~
+        +insertObject(obj: Any)
+        +updateObject(old: Any, new: Any)
+        +deleteObject(obj: Any)
+        +findObject(obj: Any) Any?
+    }
+    class DatabaseAdapter {
+        <<class adapter>>
+        +insert(obj: Any) Boolean
+        +update(obj: Any) Boolean
+        +delete(obj: Any) Boolean
+        +get(obj: Any) Any?
+    }
+
+    Main ..> Database : database.insert(...)
+    Database <|.. DatabaseAdapter : implements
+    JavaApplication <|-- DatabaseAdapter : extends
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style DatabaseAdapter fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Database fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style JavaApplication fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

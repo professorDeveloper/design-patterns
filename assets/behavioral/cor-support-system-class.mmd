@@ -1,0 +1,64 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class SupportSystem {
+        -chain: SupportHandler
+        +submit(ticket: Ticket)
+    }
+    class SupportHandler {
+        <<abstract>>
+        -next: SupportHandler?
+        +setNext(handler: SupportHandler) SupportHandler
+        +handleTicket(ticket: Ticket)
+        #canHandle(ticket: Ticket)* Boolean
+        #processTicket(ticket: Ticket)*
+    }
+    class ChatBot {
+        #canHandle(ticket) Boolean
+        #processTicket(ticket)
+    }
+    class Operator {
+        #canHandle(ticket) Boolean
+        #processTicket(ticket)
+    }
+    class Manager {
+        #canHandle(ticket) Boolean
+        #processTicket(ticket)
+    }
+    class Ticket {
+        <<data>>
+        +id: Int
+        +message: String
+        +level: TicketLevel
+    }
+    class TicketLevel {
+        <<enum>>
+        LOW
+        MEDIUM
+        HIGH
+        CRITICAL
+    }
+
+    Main ..> SupportSystem : submit(ticket)
+    SupportSystem *-- SupportHandler : chain
+    SupportHandler <|-- ChatBot
+    SupportHandler <|-- Operator
+    SupportHandler <|-- Manager
+    SupportHandler o--> SupportHandler : next
+    SupportHandler ..> Ticket
+    Ticket --> TicketLevel
+
+    note for SupportSystem "chain = ChatBot → Operator → Manager"
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style SupportSystem fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style SupportHandler fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ChatBot fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Operator fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Manager fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Ticket fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style TicketLevel fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

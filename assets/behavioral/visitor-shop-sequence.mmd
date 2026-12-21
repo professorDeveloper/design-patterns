@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant M as Main
+    participant C as Cart
+    participant A as Electronics("AirPods Pro")
+    participant Q as Food("Qatiq")
+    participant T as TaxVisitor
+
+    M->>C: accept(TaxVisitor())
+    C->>A: accept(visitor)
+    Note right of A: 1-dispatch: qaysi Item?<br/>(virtual call accept)
+    A->>T: visitor.visitElectronics(this)
+    Note right of T: 2-dispatch: qaysi Visitor?<br/>(virtual call visitXxx)
+    T-->>A: 348 000
+    A-->>C: 348 000
+    C->>Q: accept(visitor)
+    Q->>T: visitor.visitFood(this)
+    T-->>Q: 1 440
+    Q-->>C: 1 440
+    C-->>M: [0, 348 000, 1 440, 420 000]
+    M->>M: sum() = 769 440

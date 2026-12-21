@@ -7,4 +7,5 @@ fun main(args: Array<String>) {
     val frontendDeveloper = FrontendDeveloper()
     team.addDeveloper(backendDeveloper)
     team.addDeveloper(frontendDeveloper)
+    team.createProject()
 }

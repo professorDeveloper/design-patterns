@@ -1,0 +1,31 @@
+flowchart TD
+    begin(["get() / post() / postForm()"]) --> max["<code>maxAttempts</code> = retryLimit<br/>(retryOnConnectionFailure = true va retryLimit &gt; 0 bo'lsa)<br/>aks holda 1"]
+    max --> loop["attempt = 1 .. maxAttempts"]
+    loop --> build["<code>buildRequest()</code><br/>baseUrl + endpoint, query, headers, Cookie, cacheControl"]
+    build -- "URL noto'g'ri" --> inv["<code>NiceHttpError.InvalidUrl</code><br/>tsikldan chiqiladi (break)"]
+    build --> exec["<code>client.newCall(request).execute()</code>"]
+    exec -- "2xx" --> ok(["<code>Resource.Success(response)</code>"])
+    exec -- "4xx / 5xx" --> se["lastError = <code>ServerError(code, body)</code>"]
+    exec -- "SocketTimeoutException" --> to["lastError = <code>Timeout</code>"]
+    exec -- "IOException" --> nw["lastError = <code>Network</code>"]
+    se --> more{"attempt &lt; maxAttempts ?"}
+    to --> more
+    nw --> more
+    inv --> err(["<code>Resource.Error(lastError)</code>"])
+    more -- "yo'q" --> err
+    more -- "ha" --> wait["Attempt N failed (...). Retrying...<br/><code>delay(1000 ms)</code>"]
+    wait --> loop
+
+    style begin fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style max fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style loop fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style build fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style exec fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style se fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style to fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style nw fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style inv fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style more fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style wait fill:#FEF9C3,stroke:#CA8A04,stroke-width:1.5px,color:#422006
+    style ok fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style err fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#450A0A

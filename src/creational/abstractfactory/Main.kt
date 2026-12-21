@@ -6,10 +6,11 @@ import creational.abstractfactory.factory.PaymeFactory
 import java.math.BigDecimal
 
 fun main() {
-    val clickProcessor = CheckoutService(ClickFactory())
+    val clickCheckout = CheckoutService(ClickFactory())
+    clickCheckout.pay(BigDecimal(100))
+    clickCheckout.refund(BigDecimal(40))
 
-    clickProcessor.pay(BigDecimal(100))
-
-    val paymeProcessor = CheckoutService(PaymeFactory())
-    paymeProcessor.pay(BigDecimal(100))
+    val paymeCheckout = CheckoutService(PaymeFactory())
+    paymeCheckout.pay(BigDecimal(100))
+    paymeCheckout.refund(BigDecimal(40))
 }

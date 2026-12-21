@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant M as Main
+    participant P as Product
+    participant T as TelegramSubscriber
+    participant E as EmailSubscriber
+
+    M->>P: addObserver(telegramSubscriber)
+    M->>P: addObserver(emailSubscriber)
+
+    M->>P: addProduct("Laptop", 1500)
+    P->>P: products["Laptop"] = 1500, lastAdded = ("Laptop", 1500)
+    P->>P: notifyObservers()
+    P->>T: update("Laptop", 1500)
+    P->>E: update("Laptop", 1500)
+
+    M->>P: addProduct("Phone", 900)
+    P->>T: update("Phone", 900)
+    P->>E: update("Phone", 900)
+
+    M->>P: removeObserver(emailSubscriber)
+    M->>P: addProduct("Headphones", 120)
+    P->>T: update("Headphones", 120)
+    Note over T,E: Email endi xabar olmaydi

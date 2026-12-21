@@ -1,0 +1,29 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Handler {
+        <<abstract>>
+        -next: Handler?
+        +setNext(handler: Handler) Handler
+        +handle(request: String)
+    }
+    class AuthHandler {
+        +handle(request: String)
+    }
+    class LoggingHandler {
+        +handle(request: String)
+    }
+
+    Main ..> AuthHandler : handle(request)
+    Handler <|-- AuthHandler
+    Handler <|-- LoggingHandler
+    Handler o--> Handler : next
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Handler fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style AuthHandler fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style LoggingHandler fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

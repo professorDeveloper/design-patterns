@@ -1,0 +1,28 @@
+flowchart TB
+    subgraph DEEP["Deep copy: document/Document.clone()"]
+        direction TB
+        d1["<b>document</b> (asl)<br/>id, title, content, author"]
+        d2["<b>document2</b> (klon)<br/>id, title, content, author"]
+        t1["tags: ArrayList #1<br/>[#35;doc, #35;lifestyle]"]
+        t2["tags: ArrayList #2 (yangi)<br/>[#35;doc, #35;lifestyle, #35;newTag]"]
+        d1 --> t1
+        d2 --> t2
+    end
+    subgraph SHALLOW["Shallow copy: game/GameCharacter.clone()"]
+        direction TB
+        c1["<b>character</b> (asl)<br/>id, name, level, weapon"]
+        c2["<b>character2</b> (klon)<br/>id, name, level, weapon"]
+        inv["inventory: bitta umumiy ArrayList<br/>[1, 2] → add(1) → [1, 2, 1]"]
+        c1 --> inv
+        c2 --> inv
+    end
+
+    style DEEP fill:#F0FDF4,stroke:#16A34A,stroke-width:1.5px,color:#052E16
+    style SHALLOW fill:#FEF2F2,stroke:#DC2626,stroke-width:1.5px,color:#450A0A
+    style d1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style d2 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style c1 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style c2 fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style t1 fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#052E16
+    style t2 fill:#DCFCE7,stroke:#16A34A,stroke-width:1.5px,color:#052E16
+    style inv fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#450A0A

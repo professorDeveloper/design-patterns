@@ -1,0 +1,43 @@
+classDiagram
+    direction TB
+
+    class Exception {
+        <<Kotlin>>
+    }
+    class NiceHttpError {
+        <<sealed>>
+        +message: String
+        +code: Int = -1
+        +resBody: String = ""
+        +cause: Throwable?
+    }
+    class ServerError {
+        ServerError(code, resBody, message)
+    }
+    class Timeout {
+        Timeout(message, cause)
+    }
+    class Network {
+        Network(message, cause)
+    }
+    class InvalidUrl {
+        InvalidUrl(url)
+    }
+    class Unknown {
+        Unknown(message, cause)
+    }
+
+    Exception <|-- NiceHttpError
+    NiceHttpError <|-- ServerError
+    NiceHttpError <|-- Timeout
+    NiceHttpError <|-- Network
+    NiceHttpError <|-- InvalidUrl
+    NiceHttpError <|-- Unknown
+
+    style Exception fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style NiceHttpError fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ServerError fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Timeout fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Network fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style InvalidUrl fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Unknown fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

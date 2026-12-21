@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant M as Main
+    participant O as TaxiOrder
+    participant E as EconomyFare
+    participant B as BusinessFare
+
+    M->>O: TaxiOrder(ride, EconomyFare())
+    M->>O: price()
+    O->>E: calculate(ride)
+    E-->>O: 30 600
+    O-->>M: 30 600 so'm
+
+    Note over M,O: runtime'da tarif almashtiriladi
+    M->>O: changeTariff(BusinessFare())
+    M->>O: price()
+    O->>B: calculate(ride)
+    B-->>O: 70 950
+    O-->>M: 70 950 so'm

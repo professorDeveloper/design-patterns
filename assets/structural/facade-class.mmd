@@ -1,0 +1,47 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+    }
+    class TravelFacade {
+        <<facade>>
+        -hotelBooking: HotelBooking
+        -flightBooking: FlightBooking
+        -payment: Payment
+        +bookTravel()
+        +cancelTravel()
+    }
+    class HotelBooking {
+        +bookHotel()
+        +cancelHotel()
+    }
+    class FlightBooking {
+        +bookFlight()
+        +cancelFlight()
+    }
+    class Payment {
+        +makePayment()
+        +refundPayment()
+    }
+    class Recipient {
+        <<data>>
+        +id: Int
+        +name: String
+        +age: Int
+    }
+
+    Main --> TravelFacade : faqat shu bilan ishlaydi
+    TravelFacade *-- HotelBooking
+    TravelFacade *-- FlightBooking
+    TravelFacade *-- Payment
+    HotelBooking --> Recipient
+    FlightBooking --> Recipient
+    Payment --> Recipient
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style TravelFacade fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style HotelBooking fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style FlightBooking fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Payment fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Recipient fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant M as Main
+    participant A as StripePaymentAdapter
+    participant S as StripeApi
+
+    M->>A: pay(23100 so'm)
+    Note over A: dollars = 23100 / 11910<br/>Kotlin "/" = divide(HALF_EVEN), scale 0 → 2
+    Note over A: cents = (2 × 100).toLong() = 200
+    A->>S: makeTransaction(200)
+    Note over S: "Stripe orqali to'lov<br/>muvaffaqiyatli o'tdi: 200 sent"

@@ -1,0 +1,51 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class History {
+        <<caretaker>>
+        -editor: TextEditor
+        -undoStack: ArrayDeque~EditorMemento~
+        -redoStack: ArrayDeque~EditorMemento~
+        +edit(change: TextEditor.() -> Unit)
+        +undo() Boolean
+        +redo() Boolean
+        +undoCount: Int
+        +redoCount: Int
+    }
+    class TextEditor {
+        <<originator>>
+        -text: String
+        -cursor: Int
+        +type(input: String)
+        +moveCursor(position: Int)
+        +moveCursorToEnd()
+        +backspace(count: Int)
+        +save() EditorMemento
+        +restore(memento: EditorMemento)
+        +render() String
+    }
+    class EditorMemento {
+        <<interface>>
+    }
+    class Snapshot {
+        <<private class>>
+        +text: String
+        +cursor: Int
+    }
+
+    Main ..> History : edit / undo / redo
+    Main ..> TextEditor : render()
+    History --> TextEditor : save() / restore()
+    History o-- EditorMemento : saqlaydi, lekin ichini ko'rmaydi
+    TextEditor ..> Snapshot : yaratadi va o'qiydi
+    EditorMemento <|.. Snapshot
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style History fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style TextEditor fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style EditorMemento fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Snapshot fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

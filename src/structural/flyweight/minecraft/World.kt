@@ -1,9 +1,10 @@
 package structural.flyweight.minecraft
 
 class World {
-    val blocks = arrayListOf<Block>()
-    fun addBlock(x: Int, y: Int, category: BlockCategory) {
-        val block = Block(BlockFactory.createBlockType(category), Pair(x, y))
+    private val blocks = arrayListOf<Block>()
+
+    fun addBlock(x: Int, y: Int, z: Int, category: BlockCategory) {
+        val block = Block(BlockFactory.createBlockType(category), x, y, z)
         blocks.add(block)
     }
 
@@ -13,8 +14,7 @@ class World {
 
     fun render() {
         for (block in blocks) {
-            println("Rendering block of type ${block.type.name} at coordinates ${block.coordinates}")
+            println("Rendering ${block.type.name} (${block.type.color}) at (${block.x}, ${block.y}, ${block.z})")
         }
-
     }
 }

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant M as Main
+    participant W as World
+    participant F as BlockFactory
+
+    M->>W: addBlock(0, 0, 0, GRASS)
+    W->>F: createBlockType(GRASS)
+    Note over F: keshda GRASS yo'q →<br/>yangi BlockType yaratiladi<br/>va keshga yoziladi
+    F-->>W: BlockType GRASS (yangi)
+    Note over W: blocks += Block(GRASS, 0, 0, 0)
+
+    M->>W: addBlock(1, 0, 0, GRASS)
+    W->>F: createBlockType(GRASS)
+    Note over F: keshda GRASS bor →<br/>yangi obyekt yaratilmaydi
+    F-->>W: o'sha BlockType GRASS
+    Note over W: blocks += Block(GRASS, 1, 0, 0)
+
+    M->>W: addBlock(2, 0, 0, STONE)
+    W->>F: createBlockType(STONE)
+    Note over F: keshda STONE yo'q → yaratiladi
+    F-->>W: BlockType STONE (yangi)

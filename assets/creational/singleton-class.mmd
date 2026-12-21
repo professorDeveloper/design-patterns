@@ -1,0 +1,38 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main(args)
+    }
+    class ProgrammingLogg {
+        <<singleton>>
+        -instance: ProgrammingLogg?$
+        -ProgrammingLogg()
+        +getInstance() ProgrammingLogg$
+        +log(message: String)
+        +showError(message: String)
+    }
+    class DatabaseHelper {
+        <<singleton>>
+        -databaseHelper: DatabaseHelper$
+        -DatabaseHelper()
+        +getInstance() DatabaseHelper$
+        +getData()
+        +executeQuery(query: String)
+    }
+    class TestObject {
+        <<object>>
+    }
+
+    Main ..> ProgrammingLogg : getInstance() x2
+    Main ..> DatabaseHelper : getInstance()
+
+    note for ProgrammingLogg "@Volatile + double-checked locking"
+    note for DatabaseHelper "@Volatile lateinit + har safar synchronized"
+    note for TestObject "Kotlin object: tayyor singleton"
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style ProgrammingLogg fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style DatabaseHelper fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style TestObject fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16

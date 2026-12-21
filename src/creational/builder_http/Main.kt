@@ -12,7 +12,7 @@ fun main() {
         val response = niceHttpClient.get("api/contents/providers/qq")
         when (response) {
             is Resource.Error -> {
-                println("Error ${response.throwable.resBody} | Body:${response.throwable.resBody} ")
+                println("Error ${response.throwable.message} | Code:${response.throwable.code} | Body:${response.throwable.resBody}")
             }
 
             is Resource.Success<Response> -> {

@@ -1,0 +1,54 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class GameFactory {
+        <<object>>
+        +createGame(type: String, developer: Developer = JavaDeveloper()) Game
+    }
+    class Game {
+        <<interface · abstraction>>
+        +developer: Developer
+        +developGame()
+    }
+    class RacingGame {
+        +developer: Developer
+        +developGame()
+    }
+    class FootballGame {
+        +developer: Developer
+        +developGame()
+    }
+    class Developer {
+        <<interface · implementor>>
+        +writeCode()
+        +runTests()
+    }
+    class JavaDeveloper {
+        +writeCode()
+        +runTests()
+    }
+    class CppDeveloper {
+        +writeCode()
+        +runTests()
+    }
+
+    Main ..> GameFactory : createGame()
+    GameFactory ..> Game : yaratadi
+    Game <|.. RacingGame
+    Game <|.. FootballGame
+    Game o--> Developer : ko'prik (bridge)
+    Developer <|.. JavaDeveloper
+    Developer <|.. CppDeveloper
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style GameFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Game fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Developer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style RacingGame fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style FootballGame fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style JavaDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style CppDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

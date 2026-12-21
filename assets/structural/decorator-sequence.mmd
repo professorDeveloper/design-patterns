@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant M as Main
+    participant E as ExpressDeliveryDecorator
+    participant G as GiftWrapDecorator
+    participant B as BasicOrder
+
+    M->>E: getPrice()
+    E->>G: super.getPrice() → order.getPrice()
+    G->>B: super.getPrice() → order.getPrice()
+    B-->>G: 10.0
+    G-->>E: 10.0 + 5.0 = 15.0
+    E-->>M: 15.0 + 10.0 = 25.0

@@ -1,0 +1,46 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Observed {
+        <<interface>>
+        +addObserver(observer: Observer)
+        +removeObserver(observer: Observer)
+        +notifyObservers()
+    }
+    class Product {
+        -subscribers: ArrayList~Observer~
+        -products: HashMap~String, Int~
+        -lastAdded: Pair~String, Int~?
+        +addProduct(product: String, price: Int)
+        +removeProduct(product: String)
+        +addObserver(observer: Observer)
+        +removeObserver(observer: Observer)
+        +notifyObservers()
+    }
+    class Observer {
+        <<interface>>
+        +update(product: String, price: Int)
+    }
+    class TelegramSubscriber {
+        +update(product: String, price: Int)
+    }
+    class EmailSubscriber {
+        +update(product: String, price: Int)
+    }
+
+    Main ..> Product : addProduct() / addObserver()
+    Observed <|.. Product
+    Product o--> Observer : subscribers
+    Observer <|.. TelegramSubscriber
+    Observer <|.. EmailSubscriber
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Product fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Observed fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Observer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style TelegramSubscriber fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style EmailSubscriber fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

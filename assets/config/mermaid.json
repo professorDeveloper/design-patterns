@@ -1,0 +1,30 @@
+{
+  "theme": "base",
+  "themeVariables": {
+    "fontFamily": "Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif",
+    "fontSize": "15px",
+    "background": "#FFFFFF",
+    "primaryColor": "#F8FAFC",
+    "primaryBorderColor": "#64748B",
+    "primaryTextColor": "#0F172A",
+    "secondaryColor": "#EEF2FF",
+    "tertiaryColor": "#FFFFFF",
+    "lineColor": "#475569",
+    "textColor": "#0F172A",
+    "actorBkg": "#EEF2FF",
+    "actorBorder": "#4F46E5",
+    "actorTextColor": "#1E1B4B",
+    "actorLineColor": "#94A3B8",
+    "signalColor": "#334155",
+    "signalTextColor": "#0F172A",
+    "labelBoxBkgColor": "#FEF3C7",
+    "labelBoxBorderColor": "#D97706",
+    "noteBkgColor": "#FEF9C3",
+    "noteBorderColor": "#CA8A04",
+    "activationBkgColor": "#E0E7FF",
+    "activationBorderColor": "#4F46E5",
+    "sequenceNumberColor": "#FFFFFF"
+  },
+  "class": { "hideEmptyMembersBox": true },
+  "sequence": { "mirrorActors": false, "showSequenceNumbers": false }
+}

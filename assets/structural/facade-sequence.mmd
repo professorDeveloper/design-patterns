@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as Main
+    participant F as TravelFacade
+    participant H as HotelBooking
+    participant Fl as FlightBooking
+    participant P as Payment
+
+    M->>F: bookTravel()
+    F->>H: bookHotel()
+    F->>Fl: bookFlight()
+    F->>P: makePayment()
+
+    M->>F: cancelTravel()
+    F->>H: cancelHotel()
+    F->>Fl: cancelFlight()
+    F->>P: refundPayment()

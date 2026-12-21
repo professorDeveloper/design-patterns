@@ -1,0 +1,42 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Human {
+        <<context>>
+        -activity: Activity
+        +setActivity(activity: Activity)
+        +changeActivity()
+        +justDoIt()
+    }
+    class Activity {
+        <<interface>>
+        +justDoIt()
+    }
+    class Sleeping {
+        +justDoIt()
+    }
+    class Training {
+        +justDoIt()
+    }
+    class Reading {
+        +justDoIt()
+    }
+
+    Main ..> Human : justDoIt() / changeActivity()
+    Human o--> Activity : activity
+    Activity <|.. Sleeping
+    Activity <|.. Training
+    Activity <|.. Reading
+
+    note for Human "changeActivity(): when (activity) tanlaydi<br>Sleeping → Training → Reading → Sleeping"
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Human fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Activity fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Sleeping fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Training fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Reading fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

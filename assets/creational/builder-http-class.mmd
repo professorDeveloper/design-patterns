@@ -1,0 +1,70 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class Builder["NiceHttpClient.Builder"] {
+        <<builder>>
+        -baseUrl: String
+        -cookie: HashMap
+        -headers: HashMap
+        -connectionTimeout: Long = 5000
+        -readTimeout: Long = 5000
+        -writeTimeout: Long = 5000
+        -cacheControl: CacheControl = maxAge 1 min
+        -connectionPool: ConnectionPool? = null
+        -retryOnConnectionFailure: Boolean = true
+        -retryLimit: Int? = 4
+        +setRetryOnConnectionFailure(Boolean) Builder
+        +setRetryLimit(Int) Builder
+        +cookies(Map) Builder
+        +headers(Map) Builder
+        +addHeader(name, value) Builder
+        +connectionTimeout(Long) Builder
+        +readTimeout(Long) Builder
+        +writeTimeout(Long) Builder
+        +connectionPool(ConnectionPool) Builder
+        +cacheControl(CacheControl) Builder
+        +build() NiceHttpClient
+    }
+    class NiceHttpClient {
+        <<product>>
+        -client: OkHttpClient
+        -NiceHttpClient(baseUrl, cookie, headers, ...)
+        +get(endpoint, queryParams, customHeaders) Resource~Response~
+        +post(endpoint, queryParams, customHeaders, body) Resource~Response~
+        +postForm(endpoint, queryParams, customHeaders, formData) Resource~Response~
+        -executeRequest(requestBuilder) Resource~Response~
+        -buildRequest(endpoint, queryParams, customHeaders) Request.Builder
+    }
+    class OkHttpClient {
+        <<OkHttp>>
+    }
+    class Resource~T~ {
+        <<sealed>>
+    }
+    class Success~T~ {
+        <<data>>
+        +data: T
+    }
+    class Error {
+        <<data>>
+        +throwable: NiceHttpError
+    }
+
+    Main ..> Builder : Builder(baseUrl).build()
+    Builder ..> NiceHttpClient : build() yaratadi
+    NiceHttpClient *--> OkHttpClient : OkHttpClient.Builder()
+    NiceHttpClient ..> Resource : qaytaradi
+    Resource <|-- Success
+    Resource <|-- Error
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Builder fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style NiceHttpClient fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style OkHttpClient fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style Resource fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Success fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style Error fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

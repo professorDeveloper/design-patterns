@@ -1,0 +1,17 @@
+flowchart TD
+    start(["ProgrammingLogg.getInstance()"]) --> c1{"1-tekshiruv (lock'siz)<br/><code>instance != null</code> ?"}
+    c1 -- "ha" --> ret(["<code>instance</code> qaytariladi"])
+    c1 -- "yo'q" --> lock["<code>synchronized(this)</code><br/>lock olinadi, boshqa thread'lar kutadi"]
+    lock --> c2{"2-tekshiruv (lock ichida)<br/><code>instance != null</code> ?"}
+    c2 -- "ha: boshqa thread<br/>ulgurib yaratgan" --> unlock["lock bo'shatiladi"]
+    c2 -- "yo'q" --> create["yangi <code>ProgrammingLogg()</code><br/>yaratilib <code>instance</code>'ga yoziladi"]
+    create --> unlock
+    unlock --> ret
+
+    style start fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style c1 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style c2 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style lock fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style unlock fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style create fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ret fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16

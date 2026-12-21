@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant M as Main
+    participant N as NotificationManager
+    participant T as TelegramAdapter
+    participant C as TelegramClient
+
+    M->>N: sendNotification("Azamov", message)
+    N->>T: notificationService.send("Azamov", message)
+    Note over T: println("Finding Telegram user ...")
+    T->>C: sendTelegramMessage(chatId = "Azamov", text = message)
+    Note over C: "Sending Telegram message to Azamov: ..."

@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant M as Main
+    participant F as ClickFactory
+    participant C as CheckoutService
+    participant R as ClickRefundProcessor
+    participant P as ClickPaymentProcessor
+
+    M->>F: ClickFactory()
+    M->>C: CheckoutService(factory)
+    C->>F: createRefundProcessor()
+    F->>R: ClickRefundProcessor()
+    F-->>C: RefundProcessor
+    C->>F: createPaymentProcessor()
+    F->>P: ClickPaymentProcessor()
+    F-->>C: PaymentProcessor
+    Note over C: endi CheckoutService<br/>faqat interfeyslarni biladi
+    M->>C: pay(100)
+    C->>P: pay(100)
+    Note right of P: "100 amount paid by click"
+    M->>C: refund(40)
+    C->>R: refund(40)
+    Note right of R: "40 amount refunded by click"
+    Note over M,P: PaymeFactory bilan ham xuddi shu qadamlar,<br/>faqat Main'dagi CheckoutService(PaymeFactory()) qatori farq qiladi

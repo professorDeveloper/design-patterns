@@ -1,0 +1,37 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main(args)
+    }
+    class DocumentFactory {
+        -document: Document
+        +setDocument(document: Document)
+        +cloneDocument() Document
+    }
+    class Copyable {
+        <<interface>>
+        +clone() Any
+    }
+    class Document {
+        <<prototype>>
+        +id: String
+        +title: String
+        +content: String
+        +author: String
+        +tags: ArrayList~String~
+        +clone() Any
+        +toString() String
+    }
+
+    Main ..> DocumentFactory : cloneDocument()
+    DocumentFactory o--> Document : namuna (prototype)
+    Copyable <|.. Document
+
+    note for Document "clone(): tags yangi ArrayList'ga ko'chiriladi (deep copy)"
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style DocumentFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Copyable fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Document fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

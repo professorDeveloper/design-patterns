@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant M as Main
+    participant R as RemoteControl
+    participant C as LightOnCommand
+    participant L as Light
+
+    M->>C: LightOnCommand(light)
+    M->>R: addCommand(lightOnCommand)
+    Note over M,C: qolgan 3 ta komanda ham xuddi shunday qo'shiladi
+    M->>R: showCommands()
+    R->>R: har bir command.name ni chiqaradi
+
+    M->>R: executeCommand("Light On")
+    R->>R: commands.find { it.name == "Light On" }
+    R->>C: execute()
+    C->>L: turnOn()
+    L->>L: println("Light is ON")
+
+    M->>R: remoteCommand("TV On")
+    R->>R: commands.find {...} = null
+    R->>R: println("Command 'TV On' not found ...")

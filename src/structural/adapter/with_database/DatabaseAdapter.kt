@@ -2,22 +2,23 @@ package structural.adapter.with_database
 
 class DatabaseAdapter : JavaApplication(), Database {
     override fun insert(obj: Any): Boolean {
-        println("Insert object...")
-        super.insertObject(obj)
-        return false
+        insertObject(obj)
+        return true
     }
 
     override fun update(obj: Any): Boolean {
-        TODO("Not yet implemented")
+        val existing = findObject(obj) ?: return false
+        updateObject(existing, obj)
+        return true
     }
 
     override fun delete(obj: Any): Boolean {
-        TODO("Not yet implemented")
+        findObject(obj) ?: return false
+        deleteObject(obj)
+        return true
     }
 
     override fun get(obj: Any): Any? {
-        TODO("Not yet implemented")
+        return findObject(obj)
     }
-
-
 }

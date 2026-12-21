@@ -1,0 +1,71 @@
+classDiagram
+    direction TB
+
+    class Main["main.kt"] {
+        <<client>>
+        +main()
+    }
+    class User {
+        <<interface>>
+        +id: String
+        +name: String
+        +sendMessage(groupId, message)
+        +receiveMessage() Job
+    }
+    class Student {
+        -chat: Chat
+        -scope: CoroutineScope
+        +sendMessage(groupId, message)
+        +receiveMessage() Job
+    }
+    class Chat {
+        <<interface>>
+        +createGroup(groupId, groupName)
+        +addStudentToGroup(groupId, user: User)
+        +sendMessage(groupId, message, sender: User)
+        +observeMessages() SharedFlow~MessageDto~
+        +isMember(groupId, userId) Boolean
+    }
+    class UniversityChat {
+        <<mediator>>
+        -repository: ChatRepository
+        -messagesFlow: MutableSharedFlow~MessageDto~
+    }
+    class ChatRepository {
+        <<interface>>
+        +saveUser(user: StudentDto)
+        +createGroup(group: GroupDto)
+        +addUserToGroup(groupId, userId)
+        +getGroup(groupId) GroupDto?
+        +saveMessage(message: MessageDto)
+        +getMessages(groupId) List~MessageDto~
+    }
+    class ChatRepositoryImp {
+        users.json
+        chats.json
+    }
+    class MessageDto {
+        <<data>>
+        +groupId: String
+        +senderId: String
+        +text: String
+        +senderName: String
+    }
+
+    Main ..> UniversityChat : createGroup / addStudentToGroup
+    Main ..> Student : sendMessage / receiveMessage
+    User <|.. Student
+    Chat <|.. UniversityChat
+    Student o--> Chat : chat
+    UniversityChat o--> ChatRepository : repository
+    ChatRepository <|.. ChatRepositoryImp
+    UniversityChat ..> MessageDto : tryEmit(msg)
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style UniversityChat fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Chat fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style User fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style ChatRepository fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Student fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style ChatRepositoryImp fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style MessageDto fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

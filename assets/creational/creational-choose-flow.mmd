@@ -1,0 +1,16 @@
+flowchart LR
+    Q{{"Obyekt yaratishda<br/>nima kerak?"}}
+    Q --> A["Butun dasturda faqat <b>bitta</b> nusxa<br/>(logger, DB helper)"] --> P1(["Singleton"])
+    Q --> B["Ko'p parametrli obyektni<br/><b>bosqichma-bosqich</b> yig'ish<br/>(HTTP client, Website)"] --> P2(["Builder"])
+    Q --> C["Tayyor obyektdan <b>nusxa</b> olish<br/>(hujjat, o'yin qahramoni)"] --> P3(["Prototype"])
+    Q --> D["Bir-biriga mos obyektlar <b>oilasi</b><br/>(Click: to'lov + qaytarish)"] --> P4(["Abstract Factory"])
+
+    style Q fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style A fill:#FFFFFF,stroke:#94A3B8
+    style B fill:#FFFFFF,stroke:#94A3B8
+    style C fill:#FFFFFF,stroke:#94A3B8
+    style D fill:#FFFFFF,stroke:#94A3B8
+    style P1 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P2 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P3 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style P4 fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant M as Main
+    participant H as History
+    participant E as TextEditor
+    participant S as Snapshot
+
+    M->>H: edit { type(", dunyo!") }
+    H->>E: save()
+    E->>S: Snapshot("Salom", 5)
+    E-->>H: EditorMemento
+    H->>H: undoStack.addLast(memento), redoStack.clear()
+    H->>E: change() -> type(", dunyo!")
+
+    M->>H: undo()
+    H->>H: memento = undoStack.removeLast()
+    H->>E: save()  (hozirgi holat)
+    E-->>H: EditorMemento
+    H->>H: redoStack.addLast(...)
+    H->>E: restore(memento)
+    E->>S: text, cursor ni o'qiydi
+    Note over E: holat qaytdi: text = "Salom", cursor = 5

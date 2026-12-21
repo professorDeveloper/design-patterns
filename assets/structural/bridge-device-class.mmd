@@ -1,0 +1,52 @@
+classDiagram
+    direction LR
+
+    class MainRunner {
+        <<client>>
+        +main()
+    }
+    class BasicRemote {
+        <<abstraction>>
+        +device: Device
+        +turnOn()
+        +setVolume(volume: Int)
+    }
+    class Device {
+        <<interface · implementor>>
+        +turnOn()
+        +setVolume(volume: Int)
+    }
+    class Radio {
+        +turnOn()
+        +setVolume(volume: Int)
+    }
+    class Tv {
+        +turnOn()
+        +setVolume(volume: Int)
+    }
+    class XiaomiDeviceAdaptor {
+        <<adapter>>
+        -xiaomiDevice: XiaomiDevice
+        +turnOn()
+        +setVolume(volume: Int)
+    }
+    class XiaomiDevice {
+        <<adaptee>>
+        +startEngine()
+        +adjustVolume(level: Double)
+    }
+
+    MainRunner ..> BasicRemote : turnOn(), setVolume(10)
+    BasicRemote o--> Device : ko'prik (bridge)
+    Device <|.. Radio
+    Device <|.. Tv
+    Device <|.. XiaomiDeviceAdaptor
+    XiaomiDeviceAdaptor o--> XiaomiDevice : startEngine(), adjustVolume()
+
+    style MainRunner fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style BasicRemote fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Device fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Radio fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Tv fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style XiaomiDeviceAdaptor fill:#FFFFFF,stroke:#16A34A,stroke-width:2px,color:#0F172A
+    style XiaomiDevice fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

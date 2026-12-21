@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant M as Main
+    participant S as SupportSystem
+    participant B as ChatBot
+    participant O as Operator
+    participant Mg as Manager
+
+    Note over M,Mg: Tiket #35;2, level = MEDIUM
+    M->>S: submit(ticket2)
+    S->>B: handleTicket(ticket2)
+    B->>B: canHandle() = false (LOW emas)
+    B->>O: next.handleTicket(ticket2)
+    O->>O: canHandle() = true (MEDIUM)
+    O->>O: processTicket(): "[Operator] Tiket #35;2 hal qilindi: ..."
+    Note over O,Mg: zanjir to'xtadi, Manager chaqirilmaydi
+
+    Note over M,Mg: Tiket #35;4, level = CRITICAL
+    M->>S: submit(ticket4)
+    S->>B: handleTicket(ticket4)
+    B->>O: canHandle() = false, next ga uzatadi
+    O->>Mg: canHandle() = false, next ga uzatadi
+    Mg->>Mg: canHandle() = false va next == null
+    Mg->>Mg: println("Tiket #35;4 hal qilinmadi!")

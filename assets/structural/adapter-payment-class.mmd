@@ -1,0 +1,30 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class PaymentProcessor {
+        <<interface>>
+        +pay(amountInUzs: BigDecimal)
+    }
+    class StripePaymentAdapter {
+        <<adapter>>
+        -stripeApi: StripeApi
+        -exchangeRateToUsd: BigDecimal = 12800
+        +pay(amountInUzs: BigDecimal)
+    }
+    class StripeApi {
+        <<adaptee>>
+        +makeTransaction(amountInCents: Long)
+    }
+
+    Main ..> StripePaymentAdapter : pay(23100 so'm)
+    PaymentProcessor <|.. StripePaymentAdapter : implements
+    StripePaymentAdapter o--> StripeApi : makeTransaction(cents)
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style StripePaymentAdapter fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style PaymentProcessor fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style StripeApi fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

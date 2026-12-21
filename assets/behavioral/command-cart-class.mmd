@@ -1,0 +1,43 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class ButtonInvoker {
+        <<invoker>>
+        -command: Command
+        +click()
+    }
+    class Command {
+        <<interface>>
+        +execute()
+    }
+    class AddToCartCommand {
+        -receiver: CartReceiver
+        +execute()
+    }
+    class RemoveFromCartCommand {
+        -receiver: CartReceiver
+        +execute()
+    }
+    class CartReceiver {
+        <<receiver>>
+        +addItemToCart()
+        +removeItemFromCart()
+    }
+
+    Main ..> ButtonInvoker : click()
+    ButtonInvoker o--> Command : command
+    Command <|.. AddToCartCommand
+    Command <|.. RemoveFromCartCommand
+    AddToCartCommand --> CartReceiver : addItemToCart()
+    RemoveFromCartCommand --> CartReceiver : removeItemFromCart()
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style ButtonInvoker fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Command fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style AddToCartCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style RemoveFromCartCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style CartReceiver fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

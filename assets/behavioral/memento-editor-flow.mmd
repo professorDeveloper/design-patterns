@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph EDIT["1) history.edit { ... } — har bir o'zgarishdan oldin save()"]
+        direction LR
+        s0["start<br/><code>''</code>"] --> s1["<code>Salom</code><br/>cursor=5"]
+        s1 --> s2["<code>Salom, dunyo!</code><br/>cursor=13"]
+        s2 --> s3["<code>Salom Kotlin, dunyo!</code><br/>cursor=12"]
+        s3 --> s4["<code>Salom Kotlin</code><br/>cursor=12"]
+    end
+    subgraph HIST["2) undo / redo — saqlangan Snapshot'lar qaytariladi"]
+        direction LR
+        u1["undo<br/><code>Salom Kotlin, dunyo!</code>"] --> u2["undo<br/><code>Salom, dunyo!</code>"]
+        u2 --> r1["redo<br/><code>Salom Kotlin, dunyo!</code>"]
+        r1 --> e1["edit: type '!'<br/><code>Salom Kotlin!, dunyo!</code><br/>redo stack tozalandi"]
+    end
+    EDIT ==> HIST
+
+    style s0 fill:#F1F5F9,stroke:#94A3B8
+    style s1 fill:#FFFFFF,stroke:#64748B
+    style s2 fill:#FFFFFF,stroke:#64748B
+    style s3 fill:#FFFFFF,stroke:#64748B
+    style s4 fill:#FFFFFF,stroke:#64748B
+    style u1 fill:#EEF2FF,stroke:#4F46E5
+    style u2 fill:#EEF2FF,stroke:#4F46E5
+    style r1 fill:#DCFCE7,stroke:#16A34A
+    style e1 fill:#FEF3C7,stroke:#D97706
+    style EDIT fill:#FAFAFA,stroke:#CBD5E1
+    style HIST fill:#FAFAFA,stroke:#CBD5E1

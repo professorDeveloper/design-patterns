@@ -1,0 +1,37 @@
+classDiagram
+    direction LR
+
+    class GameRunner["GameRunner.kt"] {
+        <<client>>
+        +main()
+    }
+    class CharacterFactory {
+        -character: GameCharacter
+        +setCharacter(character: GameCharacter)
+        +cloneCharacter() GameCharacter
+    }
+    class Copyable {
+        <<interface>>
+        +clone() Any
+    }
+    class GameCharacter {
+        <<prototype>>
+        +id: String
+        +name: String
+        +level: Int
+        +weapon: String
+        +val inventory: ArrayList~String~
+        +clone() Any
+        +toString() String
+    }
+
+    GameRunner ..> CharacterFactory : cloneCharacter()
+    CharacterFactory o--> GameCharacter : namuna (prototype)
+    Copyable <|.. GameCharacter
+
+    note for GameCharacter "clone(): inventory o'sha ro'yxat bo'lib qoladi (shallow copy)"
+
+    style GameRunner fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style CharacterFactory fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Copyable fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style GameCharacter fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

@@ -1,0 +1,40 @@
+classDiagram
+    direction TB
+
+    class Developer {
+        <<interface · component>>
+        +role: String
+        +develop()
+        +test()
+    }
+    class BackendDeveloper {
+        <<leaf>>
+        +role = "BACKEND"
+        +develop()
+        +test()
+    }
+    class FrontendDeveloper {
+        <<leaf>>
+        +role = "FRONTEND"
+        +develop()
+        +test()
+    }
+    class Team {
+        <<composite>>
+        +role = "TEAM"
+        -members: MutableList~Developer~
+        +add(member: Developer)
+        +remove(member: Developer)
+        +develop()
+        +test()
+    }
+
+    Developer <|.. BackendDeveloper
+    Developer <|.. FrontendDeveloper
+    Developer <|.. Team
+    Team o--> "0..*" Developer : members
+
+    style Team fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Developer fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style BackendDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style FrontendDeveloper fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

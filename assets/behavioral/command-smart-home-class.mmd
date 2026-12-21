@@ -1,0 +1,69 @@
+classDiagram
+    direction LR
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class RemoteControl {
+        <<invoker>>
+        -commands: MutableList~Command~
+        +addCommand(command: Command)
+        +executeCommand(commandName: String)
+        +remoteCommand(commandName: String)
+        +executeCommands()
+        +showCommands()
+        +clearCommands()
+    }
+    class Command {
+        <<interface>>
+        +name: String
+        +execute()
+    }
+    class LightOnCommand {
+        +name = "Light On"
+        +execute()
+    }
+    class LightOffCommand {
+        +name = "Light Off"
+        +execute()
+    }
+    class AirConditionerOnCommand {
+        +name = "Air Conditioner On"
+        +execute()
+    }
+    class AirConditionerOffCommand {
+        +name = "Air Conditioner Off"
+        +execute()
+    }
+    class Light {
+        <<receiver>>
+        +turnOn()
+        +turnOff()
+    }
+    class AirConditioner {
+        <<receiver>>
+        +turnOn()
+        +turnOff()
+    }
+
+    Main ..> RemoteControl : addCommand() / executeCommand()
+    RemoteControl o--> Command : commands
+    Command <|.. LightOnCommand
+    Command <|.. LightOffCommand
+    Command <|.. AirConditionerOnCommand
+    Command <|.. AirConditionerOffCommand
+    LightOnCommand --> Light : turnOn()
+    LightOffCommand --> Light : turnOff()
+    AirConditionerOnCommand --> AirConditioner : turnOn()
+    AirConditionerOffCommand --> AirConditioner : turnOff()
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style RemoteControl fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Command fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style LightOnCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style LightOffCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style AirConditionerOnCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style AirConditionerOffCommand fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Light fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style AirConditioner fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

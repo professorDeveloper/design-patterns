@@ -36,3 +36,7 @@ bin/
 ### Gradle (subprojects) ###
 **/build/
 **/.gradle/
+
+### Runtime data (mediator chat demo) ###
+/chats.json
+/users.json

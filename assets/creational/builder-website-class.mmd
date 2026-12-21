@@ -1,0 +1,61 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main(args)
+    }
+    class Director {
+        <<director>>
+        -builder: WebsiteBuilder?
+        +setWebsite(builder: WebsiteBuilder)
+        +buildWebsite() Website?
+    }
+    class WebsiteBuilder {
+        <<abstract>>
+        +website: Website?
+        +createWebsite() WebsiteBuilder
+        +buildName()* WebsiteBuilder
+        +buildCms()* WebsiteBuilder
+        +buildPrice()* WebsiteBuilder
+    }
+    class SimpleWebsiteBuilder {
+        +buildName() WebsiteBuilder
+        +buildCms() WebsiteBuilder
+        +buildPrice() WebsiteBuilder
+    }
+    class EnterpriseWebsiteBuilder {
+        +buildName() WebsiteBuilder
+        +buildCms() WebsiteBuilder
+        +buildPrice() WebsiteBuilder
+    }
+    class Website {
+        <<product>>
+        -name: String?
+        -cms: Cms?
+        -price: Int
+        +setName(name: String?)
+        +setCms(cms: Cms?)
+        +setPrice(price: Int)
+        +toString() String
+    }
+    class Cms {
+        <<enum>>
+        WORDPRESS
+        TILDA
+    }
+
+    Main ..> Director : setWebsite() / buildWebsite()
+    Director o--> WebsiteBuilder : builder
+    WebsiteBuilder <|-- SimpleWebsiteBuilder
+    WebsiteBuilder <|-- EnterpriseWebsiteBuilder
+    WebsiteBuilder *--> Website : createWebsite()
+    Website --> Cms
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Director fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style WebsiteBuilder fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style SimpleWebsiteBuilder fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style EnterpriseWebsiteBuilder fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style Website fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155
+    style Cms fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155

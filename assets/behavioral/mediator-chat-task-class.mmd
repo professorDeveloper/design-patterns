@@ -1,0 +1,27 @@
+classDiagram
+    direction LR
+
+    class Main["main()"] {
+        <<client>>
+    }
+    class ChatRoom {
+        <<mediator>>
+        -users: MutableList~Student~
+        +join(student: Student)
+        +send(message: String, sender: Student)
+    }
+    class Student {
+        +name: String
+        -chat: ChatRoom
+        +send(text: String)
+        +receive(text: String, from: String)
+    }
+
+    Main ..> ChatRoom : join()
+    Main ..> Student : send()
+    ChatRoom o--> Student : users
+    Student --> ChatRoom : chat.send(text, this)
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style ChatRoom fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Student fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

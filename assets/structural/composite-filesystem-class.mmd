@@ -1,0 +1,39 @@
+classDiagram
+    direction TB
+
+    class Main {
+        <<client>>
+        +main()
+    }
+    class FileSystem {
+        <<interface · component>>
+        +name: String
+        +getSize() Int
+        +show(indent: String = "")
+    }
+    class File {
+        <<leaf>>
+        +name: String
+        -size: Int = 5
+        +getSize() Int
+        +show(indent: String)
+    }
+    class Folder {
+        <<composite>>
+        +name: String
+        -fileSystem: MutableList~FileSystem~
+        +getSize() Int
+        +show(indent: String)
+        +add(file: FileSystem)
+        +remove(file: FileSystem)
+    }
+
+    Main ..> Folder : add(), show(), getSize()
+    FileSystem <|.. File
+    FileSystem <|.. Folder
+    Folder o--> "0..*" FileSystem : bolalar (children)
+
+    style Main fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#451A03
+    style Folder fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style FileSystem fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style File fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A

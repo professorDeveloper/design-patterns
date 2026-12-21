@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as MainRunner
+    participant R as BasicRemote
+    participant A as XiaomiDeviceAdaptor
+    participant X as XiaomiDevice
+
+    M->>R: turnOn()
+    R->>A: device.turnOn()
+    A->>X: startEngine()
+    Note over X: "Xiaomi device engine started"
+
+    M->>R: setVolume(10)
+    R->>A: device.setVolume(10)
+    Note over A: level = 10 / 100.0 = 0.1
+    A->>X: adjustVolume(0.1)
+    Note over X: "Xiaomi device volume adjusted to 0.1"

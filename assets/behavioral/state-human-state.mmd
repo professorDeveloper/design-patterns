@@ -1,0 +1,12 @@
+stateDiagram-v2
+    direction LR
+
+    [*] --> Sleeping : Human() yaratilganda
+    Sleeping --> Training : changeActivity()
+    Training --> Reading : changeActivity()
+    Reading --> Sleeping : changeActivity() (else)
+
+    note right of Reading
+        O'tishni Human (context) tanlaydi:
+        when (activity) { ... }
+    end note

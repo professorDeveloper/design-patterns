@@ -1,0 +1,48 @@
+classDiagram
+    direction TB
+
+    class Mediator {
+        <<interface>>
+        +notify(sender: Component, event: String)
+    }
+    class AuthDialog {
+        +checkbox: CheckBox
+        +notify(sender, event)
+    }
+    class Dialog {
+        <<open>>
+        -okButton: Button
+        -cancelButton: Button
+        -checkBox: CheckBox
+        +clickOk()
+        +clickCancel()
+        +toggleCheckBox()
+        +notify(sender, event)
+    }
+    class Component {
+        <<open>>
+        #mediator: Mediator
+    }
+    class Button {
+        +click()
+    }
+    class CheckBox {
+        +checked: Boolean
+        +toggle()
+    }
+
+    Mediator <|.. AuthDialog
+    Mediator <|.. Dialog
+    Component <|-- Button
+    Component <|-- CheckBox
+    Mediator <-- Component : notify(this, event)
+    AuthDialog *-- CheckBox
+    Dialog *-- Button : okButton, cancelButton
+    Dialog *-- CheckBox
+
+    style AuthDialog fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Dialog fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#052E16
+    style Mediator fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Component fill:#EEF2FF,stroke:#4F46E5,stroke-width:2px,color:#1E1B4B
+    style Button fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
+    style CheckBox fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,color:#0F172A
